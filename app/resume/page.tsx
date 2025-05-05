@@ -1,12 +1,12 @@
 "use client"
 import { FaCss3, FaHtml5, FaNodeJs, FaSass } from "react-icons/fa";
-import { SiJavascript, SiTailwindcss, SiTypescript } from "react-icons/si";
+import { SiJavascript, SiNestjs, SiTailwindcss, SiTypescript } from "react-icons/si";
 import { RiNextjsFill, RiReactjsFill } from "react-icons/ri";
 import { motion } from "framer-motion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-
+import { FaFlutter } from "react-icons/fa6"
 const about = {
     title: 'About me',
     description: "",
@@ -102,6 +102,15 @@ const skills = {
             icon: <FaNodeJs />,
             name: "Nodejs",
         },
+        {
+            icon: <SiNestjs />,
+            name: "NestJs",
+        },
+        {
+            icon: <FaFlutter />,
+            name: "Flutter",
+        },
+
     ]
 }
 
