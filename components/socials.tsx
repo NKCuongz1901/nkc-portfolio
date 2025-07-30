@@ -11,7 +11,7 @@ const links = [
     },
     {
         icon: <FaLinkedin />,
-        path: "#"
+        path: "https://www.linkedin.com/in/nkhaccuong"
     },
 ];
 
