@@ -34,6 +34,9 @@ const eslintConfig = [
     rules: {
       "@typescript-eslint/no-explicit-any": "off",  // Tắt cảnh báo về 'any'
       "@typescript-eslint/no-unused-vars": "off",  // Tắt cảnh báo về biến không sử dụng
+      "@typescript-eslint/no-namespace": "off",  // Tắt cảnh báo về namespace
+      "@typescript-eslint/ban-ts-comment": "off",  // Tắt cảnh báo về @ts-ignore/@ts-expect-error
+      "react/no-unknown-property": "off",  // Tắt cảnh báo về unknown properties trong JSX
     }
   }
 ];

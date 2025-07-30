@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unknown-property */
+
 "use client";
 
 // Add type declarations for meshline components
@@ -10,6 +10,7 @@ declare global {
     }
   }
 }
+
 
 import { useEffect, useRef, useState } from "react";
 import { Canvas, extend, useFrame } from "@react-three/fiber";
