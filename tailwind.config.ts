@@ -6,6 +6,7 @@ export default {
 		"./pages/**/*.{js,ts,jsx,tsx,mdx}",
 		"./components/**/*.{js,ts,jsx,tsx,mdx}",
 		"./app/**/*.{js,ts,jsx,tsx,mdx}",
+		"./lib/**/*.{js,ts,jsx,tsx,mdx}",
 	],
 	theme: {
 		container: {
@@ -15,15 +16,16 @@ export default {
 		screens: {
 			sm: '640px',
 			md: '768px',
-			lg: '960',
+			lg: '960px',
 			xl: '1200px',
 		},
 		fontFamily: {
-			primary: "var(--font-jetBrainsMono)",
+			primary: "var(--font-manrope), Arial, sans-serif",
+			mono: "var(--font-jetBrainsMono), monospace",
 		},
 		extend: {
 			colors: {
-				primary: '#1c1c22',
+				primary: '#101210',
 				accent: {
 					DEFAULT: '#00ff99',
 					hover: '#00e187',
