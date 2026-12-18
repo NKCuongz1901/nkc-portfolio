@@ -1,10 +1,10 @@
-import Image from "next/image";
-import { Code2, Download, Github, Layers3, Linkedin, MapPin, Plus } from "lucide-react";
+import { Download, Github, Linkedin, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ContactForm from "@/components/portfolio/contact-form";
 import HeroLanyard from "@/components/portfolio/hero-lanyard";
 import ScrollExperience from "@/components/portfolio/scroll-experience";
-import { expertise, profile, projects } from "@/lib/portfolio";
+import TechStack from "@/components/portfolio/tech-stack";
+import { profile, workExperience } from "@/lib/portfolio";
 
 export default function Home() {
   return (
@@ -19,14 +19,14 @@ export default function Home() {
             <div className="hero-copy">
               <p className="eyebrow text-accent" data-hero-reveal>Hello, I’m Khac Cuong</p>
               <h1 id="hero-heading" className="hero-title">
-                <span className="title-mask"><span data-hero-line>Thoughtful</span></span>
-                <span className="title-mask"><span data-hero-line>code.</span></span>
-                <span className="title-mask"><span className="text-accent" data-hero-line>Playful</span></span>
-                <span className="title-mask"><span className="text-accent" data-hero-line>experiences.</span></span>
+                <span className="title-mask"><span data-hero-line>Fixing</span></span>
+                <span className="title-mask"><span data-hero-line>bugs</span></span>
+                <span className="title-mask"><span className="text-accent" data-hero-line>I probably</span></span>
+                <span className="title-mask"><span className="text-accent" data-hero-line>wrote.</span></span>
               </h1>
               <p className="hero-description" data-hero-reveal>I build web applications that bring together solid engineering and a little creative curiosity.</p>
               <div className="flex flex-wrap items-center gap-5" data-hero-reveal>
-                <Button asChild className="primary-button"><a href="#work">Explore my work</a></Button>
+                <Button asChild className="primary-button"><a href="#work">View my experience</a></Button>
                 <a href="/assets/nkCuong.pdf" download="KhacCuong_CV.pdf" className="text-link"><Download size={16} aria-hidden="true" /> Download CV</a>
               </div>
             </div>
@@ -40,7 +40,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-bottom" data-hero-reveal>
-            <a href="#work" className="scroll-cue"><span className="scroll-track" aria-hidden="true" /> Scroll to discover</a>
+            <a href="#about" className="scroll-cue"><span className="scroll-track" aria-hidden="true" /> Scroll to discover</a>
             <div className="flex gap-6">
               <a href={profile.github} target="_blank" rel="noreferrer" className="small-link">GitHub</a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="small-link">LinkedIn</a>
@@ -56,42 +56,6 @@ export default function Home() {
           </div>
         </div>
 
-        <section id="work" className="section-shell section-space" aria-labelledby="work-heading" tabIndex={-1}>
-          <div className="section-heading" data-reveal>
-            <div><p className="eyebrow">Selected work</p><h2 id="work-heading" className="section-title">Ideas, brought<br />to <span className="text-accent">life.</span></h2></div>
-            <p className="section-intro">A selection of things I’ve built.<br />From everyday tools to real-time connections.</p>
-          </div>
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <article key={project.title} className={`project ${index === 0 ? "project-featured" : ""}`} data-reveal>
-                <div className={`project-visual ${project.theme}`}>
-                  <div className="project-visual-label"><span>{project.category}</span><Code2 size={17} aria-hidden="true" /></div>
-                  <div className="project-browser">
-                    <div className="project-browser-bar"><span className="browser-mark" aria-hidden="true" /><span>{project.previewLabel}</span><span aria-hidden="true">⌘</span></div>
-                    <Image src={project.image} alt={project.alt} width={1920} height={1080} sizes={index === 0 ? "(min-width: 1200px) 1100px, 92vw" : "(min-width: 1200px) 550px, 92vw"} className="project-image" />
-                  </div>
-                  <span className="project-visual-word" aria-hidden="true">{project.visualWord}</span>
-                </div>
-                <div className="project-copy">
-                  <div><p className="eyebrow">{project.category}</p><h3>{project.title}</h3></div>
-                  <p className="project-description">{project.description}</p>
-                  <ul className="tag-list" aria-label={`${project.title} technologies`}>{project.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-                  <div className="project-actions">
-                    <details className="project-details">
-                      <summary>Behind the build <Plus size={16} aria-hidden="true" /></summary>
-                      <div className="project-details-content"><p>{project.details}</p><p><strong>Focus:</strong> {project.focus}</p></div>
-                    </details>
-                    <div className="flex flex-wrap gap-5">
-                      {project.live && <a className="text-link" href={project.live} target="_blank" rel="noreferrer">Live demo</a>}
-                      <a className="text-link" href={project.github} target="_blank" rel="noreferrer"><Github size={16} aria-hidden="true" /> Source code<span className="sr-only"> for {project.title}</span></a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="about" className="about-section section-space" aria-labelledby="about-heading" tabIndex={-1}>
           <div className="section-shell about-grid">
             <div data-reveal>
@@ -101,11 +65,11 @@ export default function Home() {
             </div>
             <div className="about-content" data-reveal>
               <p className="about-lead">I’m Cuong, a software engineer who enjoys connecting the dots between how things work and how they feel.</p>
-              <p>Based in Ho Chi Minh City, I build full-stack web applications with React, Next.js and Node.js. I care about readable code, considered interfaces and the small details that make a product feel right.</p>
-              <p>My projects span retail management, real-time messaging and e-commerce. Each one is a chance to solve a different problem, learn something new and make the next version better.</p>
+              <p>Based in Ho Chi Minh City, I build full-stack web and mobile applications with React, Next.js, React Native, NestJS and Ruby on Rails. I care about readable code, considered interfaces and the small details that make a product feel right.</p>
+              <p>My experience spans reconciliation workflows, event management, payment integrations and real-time communication. I enjoy owning features end to end, collaborating with a team and turning complex requirements into useful products.</p>
               <dl className="about-facts">
-                <div><dt>Education</dt><dd>Software Engineering<span>Industrial University of Ho Chi Minh City · 2020–2024</span></dd></div>
-                <div><dt>Languages</dt><dd>Vietnamese & English<span>TOEIC 835 · 2024</span></dd></div>
+                <div><dt>Education</dt><dd>Software Engineering<span>Industrial University of Ho Chi Minh City · 2021–2025</span></dd></div>
+                <div><dt>Languages</dt><dd>Vietnamese & English<span>TOEIC 835 · August 2024</span></dd></div>
                 <div><dt>Based in</dt><dd>Ho Chi Minh City, Vietnam</dd></div>
               </dl>
               <a href="/assets/nkCuong.pdf" download="KhacCuong_CV.pdf" className="text-link text-accent"><Download size={16} aria-hidden="true" /> Get my résumé</a>
@@ -113,18 +77,45 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="expertise" className="section-shell section-space" aria-labelledby="expertise-heading" tabIndex={-1}>
-          <div className="section-heading" data-reveal>
-            <div><p className="eyebrow">What I bring</p><h2 id="expertise-heading" className="section-title">From interface<br />to <span className="text-accent">infrastructure.</span></h2></div>
-            <p className="section-intro">A practical toolkit.<br />An eye for the experience.</p>
-          </div>
-          <div className="expertise-list">
-            {expertise.map((item, index) => (
-              <div key={item.title} className="expertise-row" data-reveal>
-                <div className="expertise-name">{index === 0 ? <Code2 aria-hidden="true" /> : index === 1 ? <Layers3 aria-hidden="true" /> : <Plus aria-hidden="true" />}<h3>{item.title}</h3></div>
-                <div><p>{item.description}</p><ul className="tag-list">{item.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
+        <TechStack />
+
+        <section id="work" className="work-section section-space" aria-labelledby="work-heading" tabIndex={-1}>
+          <div className="section-shell">
+            <div className="section-heading" data-reveal>
+              <div>
+                <p className="eyebrow">Work experience</p>
+                <h2 id="work-heading" className="section-title">Where I’ve<br />made an <span className="text-accent">impact.</span></h2>
               </div>
-            ))}
+              <p className="section-intro">The teams I’ve worked with.<br />The experience I bring to what comes next.</p>
+            </div>
+            <ol className="experience-list">
+              {workExperience.map((job) => (
+                <li key={job.company} className="experience-item" data-reveal>
+                  <article className="experience-entry" aria-labelledby={`${job.id}-heading`}>
+                    <div className="experience-meta">
+                      <p className="experience-period">
+                        <time dateTime={job.startDate}>{job.startLabel}</time>
+                        <span aria-hidden="true"> — </span>
+                        <span className="sr-only"> to </span>
+                        {job.endDate ? <time dateTime={job.endDate}>{job.endLabel}</time> : <span>{job.endLabel}</span>}
+                      </p>
+                      {job.current && <span className="experience-current">Current role</span>}
+                    </div>
+                    <div className="experience-content">
+                      <h3 id={`${job.id}-heading`}>{job.company}</h3>
+                      <p className="experience-role">{job.role}</p>
+                      <p className="experience-summary">{job.summary}</p>
+                      <ul className="experience-highlights">
+                        {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                      </ul>
+                      <ul className="tag-list" aria-label={`Technologies used at ${job.company}`}>
+                        {job.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                      </ul>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

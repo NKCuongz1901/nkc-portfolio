@@ -54,7 +54,7 @@ export default function Header() {
               if (selectedSection.current) { event.preventDefault(); document.getElementById(selectedSection.current)?.focus({ preventScroll: true }); selectedSection.current = null; }
             }}>
               <SheetTitle className="text-white">Explore</SheetTitle>
-              <SheetDescription>Thoughtful code. Playful experiences.</SheetDescription>
+              <SheetDescription>Fixing bugs I probably wrote.</SheetDescription>
               <nav aria-label="Mobile navigation" className="mobile-nav">
                 {navigation.map((item) => <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? "location" : undefined} onClick={() => { selectedSection.current = item.id; setOpen(false); }}>{item.label}</a>)}
               </nav>

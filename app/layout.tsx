@@ -8,8 +8,8 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], displa
 
 export const metadata: Metadata = {
   title: "Khac Cuong — Software Engineer & Creative Thinker",
-  description: "Khac Cuong (NKCuong), a software engineer based in Ho Chi Minh City. Explore full-stack web projects, thoughtful interfaces and playful digital experiences.",
-  openGraph: { title: "Khac Cuong — Software Engineer", description: "Thoughtful code. Playful experiences. Selected projects and a little about the engineer behind them.", type: "website", locale: "en_US" },
+  description: "Khac Cuong (NKCuong), a software engineer based in Ho Chi Minh City. Explore my experience in full-stack web and mobile development, technical skills and professional journey.",
+  openGraph: { title: "Khac Cuong — Software Engineer", description: "Fixing bugs I probably wrote. Work experience, technical skills and a little about the engineer behind them.", type: "website", locale: "en_US" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

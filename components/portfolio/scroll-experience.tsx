@@ -29,6 +29,14 @@ export default function ScrollExperience({ children }: { children: ReactNode }) 
           scrollTrigger: { trigger: element, start: "top 92%", once: true },
         });
       });
+
+      if (desktop) {
+        gsap.fromTo("[data-stack-orbit]", { rotation: -24 }, {
+          rotation: 30,
+          ease: "none",
+          scrollTrigger: { trigger: "#techstack", start: "top bottom", end: "bottom top", scrub: 1 },
+        });
+      }
     });
 
     let frame = 0;
@@ -37,7 +45,7 @@ export default function ScrollExperience({ children }: { children: ReactNode }) 
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => { if (!disposed) ScrollTrigger.refresh(); });
     };
-    // Expanded project details and loaded fonts change the positions of later sections.
+    // Responsive layout and loaded fonts change the positions of later sections.
     const resize = new ResizeObserver(refresh);
     if (root.current) resize.observe(root.current);
     document.fonts.ready.then(() => { if (!disposed) refresh(); });
